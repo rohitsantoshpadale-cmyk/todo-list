@@ -1,4 +1,4 @@
-# Todo List
+# Todo List local app
 
 A responsive todo list with a navigation bar, task completion, filtering, deletion, and local browser storage.
 
