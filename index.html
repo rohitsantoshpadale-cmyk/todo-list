@@ -7,6 +7,18 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="brand" href="#" aria-label="Todo List home">
+        <span class="brand-mark" aria-hidden="true">&#10003;</span>
+        <span>Todo List</span>
+      </a>
+      <div class="nav-links" aria-label="Filter tasks">
+        <button class="filter nav-filter active" type="button" data-filter="all">All</button>
+        <button class="filter nav-filter" type="button" data-filter="active">Active</button>
+        <button class="filter nav-filter" type="button" data-filter="completed">Completed</button>
+      </div>
+    </nav>
+
     <main class="todo-app">
       <header class="app-header">
         <div>
@@ -32,11 +44,6 @@
       <ul id="todoList" class="todo-list" aria-label="Tasks"></ul>
 
       <footer class="app-footer">
-        <div class="filters" aria-label="Filter tasks">
-          <button class="filter active" type="button" data-filter="all">All</button>
-          <button class="filter" type="button" data-filter="active">Active</button>
-          <button class="filter" type="button" data-filter="completed">Completed</button>
-        </div>
         <button id="clearCompleted" class="clear-completed" type="button">
           Clear completed
         </button>

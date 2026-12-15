@@ -21,10 +21,60 @@ body {
     #f4f6fb;
 }
 
+.navbar {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  z-index: 10;
+  width: min(560px, calc(100% - 48px));
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 8px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 34px rgba(71, 85, 105, 0.1);
+  backdrop-filter: blur(14px);
+  transform: translateX(-50%);
+  animation: app-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #1e293b;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #6366f1;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(99, 102, 241, 0.24);
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-filter {
+  padding: 8px 10px;
+}
+
 .todo-app {
   width: min(560px, 100%);
   min-height: 620px;
   padding: 32px;
+  margin-top: 58px;
   border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: 24px;
   background: rgba(255, 255, 255, 0.96);
@@ -213,7 +263,7 @@ h1 {
 .app-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   padding-top: 18px;
 }
@@ -320,9 +370,19 @@ h1 {
     padding: 12px;
   }
 
+  .navbar {
+    top: 12px;
+    width: calc(100% - 24px);
+  }
+
+  .brand > span:last-child {
+    display: none;
+  }
+
   .todo-app {
     min-height: calc(100vh - 24px);
     padding: 24px 18px;
+    margin-top: 54px;
     border-radius: 18px;
   }
 

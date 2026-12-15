@@ -1,6 +1,6 @@
 # Todo List
 
-A responsive todo list with task completion, filtering, deletion, and local browser storage.
+A responsive todo list with a navigation bar, task completion, filtering, deletion, and local browser storage.
 
 Open `index.html` directly or serve the project locally:
 
