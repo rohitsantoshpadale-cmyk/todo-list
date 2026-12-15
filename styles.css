@@ -29,6 +29,7 @@ body {
   border-radius: 24px;
   background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 24px 60px rgba(71, 85, 105, 0.12);
+  animation: app-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .app-header {
@@ -97,12 +98,17 @@ h1 {
   line-height: 1;
   cursor: pointer;
   box-shadow: 0 8px 18px rgba(99, 102, 241, 0.24);
-  transition: transform 150ms ease, background 150ms ease;
+  transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
 }
 
 .todo-form button:hover {
   background: #4f46e5;
   transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(99, 102, 241, 0.32);
+}
+
+.todo-form button:active {
+  transform: scale(0.92);
 }
 
 .todo-list {
@@ -119,6 +125,19 @@ h1 {
   gap: 10px;
   min-height: 58px;
   border-bottom: 1px solid #edf2f7;
+}
+
+.todo-item-enter {
+  animation: todo-enter 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.todo-item-complete {
+  animation: todo-pop 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.todo-item.deleting {
+  pointer-events: none;
+  animation: todo-delete 260ms ease forwards;
 }
 
 .check-wrap {
@@ -140,7 +159,7 @@ h1 {
   height: 21px;
   border: 2px solid #cbd5e1;
   border-radius: 50%;
-  transition: border-color 150ms ease, background 150ms ease;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
 }
 
 .todo-checkbox:focus-visible + .custom-check {
@@ -154,16 +173,18 @@ h1 {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10 3 3 7-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
       center / contain no-repeat,
     #6366f1;
+  animation: check-bounce 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .todo-text {
   overflow-wrap: anywhere;
-  transition: color 150ms ease;
+  transition: color 180ms ease, opacity 180ms ease, transform 180ms ease;
 }
 
 .todo-item.completed .todo-text {
   color: #94a3b8;
   text-decoration: line-through;
+  opacity: 0.78;
 }
 
 .delete-task {
@@ -221,6 +242,7 @@ h1 {
   background: #eef2ff;
   color: #4f46e5;
   font-weight: 700;
+  animation: filter-pop 220ms ease;
 }
 
 .clear-completed {
@@ -229,6 +251,55 @@ h1 {
 
 .clear-completed:hover {
   color: #ef4444;
+}
+
+@keyframes app-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes todo-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes todo-delete {
+  to {
+    min-height: 0;
+    height: 0;
+    opacity: 0;
+    transform: translateX(28px) scale(0.92);
+  }
+}
+
+@keyframes todo-pop {
+  50% {
+    transform: scale(1.025);
+  }
+}
+
+@keyframes check-bounce {
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes filter-pop {
+  50% {
+    transform: scale(1.08);
+  }
 }
 
 .sr-only {
@@ -261,5 +332,16 @@ h1 {
 
   .delete-task {
     opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

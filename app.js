@@ -33,7 +33,7 @@ function getVisibleTasks() {
   return tasks;
 }
 
-function render() {
+function render(newTaskId = null, changedTaskId = null) {
   todoList.replaceChildren();
 
   getVisibleTasks().forEach((task) => {
@@ -44,6 +44,8 @@ function render() {
 
     item.dataset.id = task.id;
     item.classList.toggle("completed", task.completed);
+    if (task.id === newTaskId) item.classList.add("todo-item-enter");
+    if (task.id === changedTaskId) item.classList.add("todo-item-complete");
     checkbox.checked = task.completed;
     text.textContent = task.text;
     deleteButton.setAttribute("aria-label", `Delete ${task.text}`);
@@ -59,13 +61,14 @@ function render() {
 }
 
 function addTask(text) {
+  const id = crypto.randomUUID();
   tasks.unshift({
-    id: crypto.randomUUID(),
+    id,
     text,
     completed: false,
   });
   saveTasks();
-  render();
+  render(id);
 }
 
 function toggleTask(id) {
@@ -74,13 +77,18 @@ function toggleTask(id) {
 
   task.completed = !task.completed;
   saveTasks();
-  render();
+  render(null, id);
 }
 
 function deleteTask(id) {
-  tasks = tasks.filter((task) => task.id !== id);
-  saveTasks();
-  render();
+  const item = todoList.querySelector(`[data-id="${CSS.escape(id)}"]`);
+  if (item) item.classList.add("deleting");
+
+  window.setTimeout(() => {
+    tasks = tasks.filter((task) => task.id !== id);
+    saveTasks();
+    render();
+  }, 260);
 }
 
 todoForm.addEventListener("submit", (event) => {
@@ -104,9 +112,14 @@ filterButtons.forEach((button) => {
 });
 
 clearCompletedButton.addEventListener("click", () => {
-  tasks = tasks.filter((task) => !task.completed);
-  saveTasks();
-  render();
+  const completedItems = [...todoList.querySelectorAll(".todo-item.completed")];
+  completedItems.forEach((item) => item.classList.add("deleting"));
+
+  window.setTimeout(() => {
+    tasks = tasks.filter((task) => !task.completed);
+    saveTasks();
+    render();
+  }, 260);
 });
 
 render();
